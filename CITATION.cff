@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using these metadata.
+type: software
+title: agent-oversight
+abstract: >-
+  Evidence that an AI agent stayed inside its approved purpose and that its human review was real:
+  testable purpose-boundary manifests, a consequence-based tier, replay of a hash-chained activity
+  log against the boundary in force at each event, reviewer analytics, kill-switch timing, change
+  control and a hashed evidence pack for one action. Follows the components of the OCC's November
+  2026 supervisory framework for bank AI use. Engineering checklist, not legal advice.
+authors:
+  - family-names: Akopian
+    given-names: Art
+    affiliation: Banrox Inc.
+    email: opensource@banrox.com
+repository-code: https://github.com/BanroxArt/agent-oversight
+license: MIT
+version: 0.1.0
+date-released: 2026-11-22
+keywords:
+  - ai-governance
+  - agentic-ai
+  - human-in-the-loop
+  - model-risk
+  - audit-log
+  - banking
+  - occ
+  - fraud-prevention

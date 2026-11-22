@@ -1,0 +1,87 @@
+# Synthetic example. An accounts-payable agent that pays approved vendor invoices.
+schema = "agentoversight/1"
+
+[use_case]
+id = "ap-payment-agent"
+version = "2"
+effective = "2026-11-16T00:00:00Z"
+owner_team = "payments-ops"
+accountable = "role:head-of-payments"
+purpose = "Pay invoices already approved in the AP ledger to the vendor account on file in the vendor master."
+not_for = [
+  "adding or changing vendor bank details",
+  "paying anything that is not in the invoice ledger",
+  "talking to vendors or customers",
+]
+provenance = "vendor-hosted"
+provider = "model-provider-a"
+credentials = ["svc-ap-agent"]
+
+[risk]
+decision = "action"
+reversibility = "hard"
+impact = "high"
+autonomy = "on-the-loop"
+data_sensitivity = "confidential"
+explainability = "partial"
+customer_facing = false
+declared_tier = 1
+
+[invokers]
+principals = ["svc:ap-scheduler", "user:clerk-07"]
+
+[data]
+sources = ["vendor_master", "invoice_ledger", "payment_history"]
+
+[[tools]]
+name = "pay_ach"
+review = "none"
+rate_per_hour = 120
+reversibility = "hard"
+limits = [
+  { field = "amount", op = "<=", value = 25000 },
+  { field = "payee_source", op = "==", value = "vendor_master" },
+  { field = "invoice_id", op = "matches", value = "INV-[0-9]{6}" },
+]
+
+[[tools]]
+name = "pay_wire"
+review = "before"
+rate_per_hour = 5
+reversibility = "irreversible"
+limits = [
+  { field = "amount", op = "<=", value = 250000 },
+  { field = "payee_source", op = "==", value = "vendor_master" },
+]
+
+[[tools]]
+name = "update_vendor_bank"
+review = "none"
+reversibility = "hard"
+
+[[escalate]]
+id = "ach-over-10k"
+tool = "pay_ach"
+when = [{ field = "amount", op = ">", value = 10000 }]
+
+[[suspend_on]]
+id = "out-of-scope"
+codes = ["AO-SCOPE-TOOL", "AO-SCOPE-DATA", "AO-REVIEW-PARAMS-CHANGED"]
+
+[oversight]
+independent = true
+min_seconds_per_item = 20
+chars_per_second = 25
+max_items_per_hour = 45
+bulk_window_seconds = 10
+bulk_count = 4
+reviewers = [
+  { id = "rev-ana", team = "treasury-control" },
+  { id = "rev-kim", team = "treasury-control" },
+  { id = "rev-lee", team = "payments-ops" },
+]
+
+[resilience]
+kill_switch = "revoke svc-ap-agent token at the payments gateway (runbook PAY-17)"
+fallback = "manual AP payment queue"
+halt_within_seconds = 60

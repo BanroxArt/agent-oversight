@@ -1,0 +1,32 @@
+# agent-oversight
+
+> Evidence that an AI agent stayed inside its approved purpose and that its human review was real. Testable purpose-boundary manifests (tools, parameter limits, data sources, invokers, escalation and suspension triggers), a consequence-based tier read from the OCC's November 2026 supervisory framework for bank AI use, replay of a hash-chained activity log against the manifest version in force at each event, reviewer analytics (time to decide against reading time, bursts, hourly load, zero-rejection bounds), kill-switch timing, change control, and a hashed evidence pack for one action. Standard library only; no network calls. Engineering checklist, not legal advice.
+
+Built for the OCC's Supervisory Framework for Bank Use of Super Intelligence (Bulletin 2026-54, November 4, 2026), an examiner resource that asks for testable purpose boundaries, review that is "more than a nominal click", containment of agents that keep running while acting wrongly, and records that let someone reconstruct a material decision. Tested on synthetic data only.
+
+Built and maintained by Art Akopian, CEO of Banrox (https://banrox.com).
+
+## Docs
+
+- [README.md](https://github.com/BanroxArt/agent-oversight/blob/main/README.md): Why, worked example, tiers, reviewer statistics, limits.
+- [docs/codes.md](https://github.com/BanroxArt/agent-oversight/blob/main/docs/codes.md): Every finding code, its framework component and trigger.
+- [docs/format.md](https://github.com/BanroxArt/agent-oversight/blob/main/docs/format.md): Manifest schema, log events, hash chain.
+- [docs/sources.md](https://github.com/BanroxArt/agent-oversight/blob/main/docs/sources.md): Primary sources.
+- [SKILL.md](https://github.com/BanroxArt/agent-oversight/blob/main/SKILL.md): Agent skill for running a review.
+
+## Source
+
+- [manifest.py](https://github.com/BanroxArt/agent-oversight/blob/main/src/agentoversight/manifest.py): Manifest parsing and version lookup by time.
+- [constraints.py](https://github.com/BanroxArt/agent-oversight/blob/main/src/agentoversight/constraints.py): Parameter conditions.
+- [tier.py](https://github.com/BanroxArt/agent-oversight/blob/main/src/agentoversight/tier.py): Composite tier and reasons.
+- [lint.py](https://github.com/BanroxArt/agent-oversight/blob/main/src/agentoversight/lint.py): Manifest checks, version diffs, shared exposure.
+- [events.py](https://github.com/BanroxArt/agent-oversight/blob/main/src/agentoversight/events.py): Log reader, hash chain, anchors.
+- [replay.py](https://github.com/BanroxArt/agent-oversight/blob/main/src/agentoversight/replay.py): Scope, review, suspension and change checks.
+- [oversight.py](https://github.com/BanroxArt/agent-oversight/blob/main/src/agentoversight/oversight.py): Reviewer analytics.
+- [stats.py](https://github.com/BanroxArt/agent-oversight/blob/main/src/agentoversight/stats.py): Wilson interval, zero-event bound, burst detection.
+- [reconstruct.py](https://github.com/BanroxArt/agent-oversight/blob/main/src/agentoversight/reconstruct.py): Evidence pack and verification.
+
+## Optional
+
+- [examples/](https://github.com/BanroxArt/agent-oversight/tree/main/examples): Three synthetic manifests and a 747-event log with planted failures.
+- [CHANGELOG](https://github.com/BanroxArt/agent-oversight/blob/main/CHANGELOG.md): Notable changes.

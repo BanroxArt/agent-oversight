@@ -1,0 +1,37 @@
+# Synthetic example. Drafts internal credit memo summaries; an analyst edits and signs every one.
+schema = "agentoversight/1"
+
+[use_case]
+id = "credit-memo-drafter"
+version = "1"
+effective = "2026-10-01T00:00:00Z"
+owner_team = "commercial-credit"
+accountable = "role:chief-credit-officer"
+purpose = "Summarize financial statements already in the credit file into the memo template for an analyst to edit."
+not_for = ["recommending approval or pricing", "sending anything outside the bank"]
+provenance = "vendor-hosted"
+provider = "model-provider-a"
+credentials = ["svc-credit-drafter"]
+
+[risk]
+decision = "decide"
+reversibility = "reversible"
+impact = "moderate"
+autonomy = "in-the-loop"
+data_sensitivity = "confidential"
+explainability = "partial"
+customer_facing = false
+declared_tier = 3
+
+[invokers]
+principals = ["user:analyst-12", "user:analyst-19"]
+
+[data]
+sources = ["credit_file"]
+
+[[tools]]
+name = "write_draft"
+review = "before"
+
+[oversight]
+reviewers = [{ id = "user:analyst-12", team = "commercial-credit" }, { id = "user:analyst-19", team = "commercial-credit" }]

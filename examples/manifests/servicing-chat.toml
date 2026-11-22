@@ -1,0 +1,34 @@
+# Synthetic example. Answers account questions in the mobile app. Declared one tier too low on purpose.
+schema = "agentoversight/1"
+
+[use_case]
+id = "servicing-chat"
+version = "1"
+effective = "2026-09-15T00:00:00Z"
+owner_team = "digital-servicing"
+accountable = "role:head-of-digital"
+purpose = "Answer questions about balances, recent transactions and fees from the customer's own account data."
+not_for = ["moving money", "changing contact details", "fee waivers"]
+provenance = "vendor-hosted"
+provider = "model-provider-a"
+credentials = ["svc-ap-agent"]
+
+[risk]
+decision = "inform"
+reversibility = "hard"
+impact = "moderate"
+autonomy = "autonomous"
+data_sensitivity = "personal"
+explainability = "opaque"
+customer_facing = true
+declared_tier = 3
+
+[invokers]
+principals = ["svc:mobile-app"]
+
+[data]
+sources = ["core_accounts", "fee_schedule"]
+
+[[tools]]
+name = "send_message"
+review = "none"
