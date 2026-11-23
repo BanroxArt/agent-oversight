@@ -1,13 +1,16 @@
 ---
 name: agent-oversight
-description: Check whether an AI agent stayed inside its approved purpose and whether its human review was real, using the agentoversight package from this repo. Lints purpose-boundary manifests and computes a consequence-based tier, replays a hash-chained activity log against the manifest version in force at each event, measures reviewer dwell time, bursts and load, times suspensions against the halt target, and builds a hashed evidence pack for one action. Follows the components of the OCC's November 2026 supervisory framework for bank AI use, which is an examiner resource, not a rule. Engineering checklist only, not legal advice.
+description: Check whether an AI agent stayed inside its approved purpose and whether its human review was real, using the agentoversight package from this repo. Lints purpose-boundary manifests and computes a consequence-based tier, replays a hash-chained activity log against the manifest version in force at each event, measures reviewer dwell time, bursts and load, times suspensions against the halt target, and builds a hashed evidence pack for one action. Organized by the components of OCC Bulletin 2026-54, "Super Intelligence: Supervisory Framework" (the OCC calls the technology Super Intelligence, SI), which is an examiner resource that does not establish supervisory expectations for banks. The self-approval check is this tool's own, not the framework's. Engineering checklist only, not legal advice.
 ---
 
 # agent-oversight
 
 You help an engineering, risk or audit team show what an AI agent did and whether its controls
 worked. Say early that the output lists gaps in the evidence; it does not grade the bank, and the
-OCC framework it follows says banks are not expected to use it to assess themselves.
+OCC framework it follows says banks are not expected to use it to assess themselves. When you cite
+the framework, use its terms (Super Intelligence, SI) and its "may" and "could"; never say it
+requires something of a bank. Do not attribute `AO-REVIEW-SELF` to the framework, which never
+mentions self-approval.
 
 ## Before a deployment or a change
 

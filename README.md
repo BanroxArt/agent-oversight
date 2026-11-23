@@ -11,14 +11,18 @@ Engineering checklist, not legal advice.
 
 ## Why
 
-On November 4, 2026 the OCC issued Bulletin 2026-54 and, with it, a
-[Supervisory Framework for Bank Use of Super Intelligence](https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-97a.pdf),
-its term for what used to be called AI, generative and agentic systems included. It is written for
-examiners. The bulletin says it "does not establish supervisory expectations for banks" and that
-banks "are not expected to use this document to assess their use of SI." It is still the clearest
-statement of what an examination team will ask about when a bank lets an agent touch payments,
-credit, servicing or fraud operations, and several of its points are about evidence that only an
-engineering team can produce:
+On November 4, 2026 the OCC issued
+[Bulletin 2026-54, "Super Intelligence: Supervisory Framework"](https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-54.html),
+with the [framework itself as a PDF](https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-97a.pdf).
+Super Intelligence (SI) is the OCC's term. The bulletin says it "refers to the technologies and
+systems previously encompassed by the term 'Artificial Intelligence' as defined in 15 USC 9401(3)
+as well as the promise, potential, and rapidly advancing capabilities of those technologies." This
+README uses SI when it describes the framework.
+
+The framework is a resource for examiners, not a rule for banks. The bulletin says it "does not
+establish supervisory expectations for banks" and that "Banks are not expected to use this document
+to assess their use of SI." Its considerations are written with "may" and "could". Several of them
+describe evidence that only an engineering team can produce:
 
 - **Purpose as a control.** The bank may document "the data and systems it is permitted to access,
   the actions it could take, and the circumstances that may require human review or suspension,"
@@ -27,8 +31,9 @@ engineering team can produce:
   resulting output or action appears reasonable." (2.1)
 - **Review that is more than a click.** "Review triggers, evidence, and procedures may be defined so
   that approval is more than a nominal click. High volumes or bulk approval could reduce review
-  quality and contribute to alert fatigue." The bank may also look at "how many agents, accounts,
-  processes, alerts, or actions one person can credibly monitor." (2.3)
+  quality and contribute to alert fatigue." A bank "may evaluate how many agents, accounts,
+  processes, alerts, or actions one person can credibly monitor." And on independence: "Where
+  appropriate, the reviewer may be separate from the team that developed or owns the system." (2.3)
 - **Misbehaving while up.** "An agentic system could remain available while taking inappropriate or
   harmful actions," and kill switches, rate limits and least-privilege permissions are named as
   ways to contain it. (2.10)
@@ -38,8 +43,8 @@ engineering team can produce:
   (2.14)
 - **Consequence, not sophistication.** "A simple rules-based agent authorized to initiate
   transactions could present greater risk than a sophisticated model limited to internal drafting
-  assistance." Section 3 gives four illustrative tiers, from autonomous payment agents and real-time
-  credit decisioning (Tier 1) to general productivity tools (Tier 4).
+  assistance." Section 3 gives four illustrative tiers, from an autonomous payment agent and
+  real-time credit decisioning (Tier 1) to internal productivity tools (Tier 4).
 
 Most agent stacks log tool calls. Few can answer, from the log alone, whether this wire was in
 scope under the boundary approved that week, whether the person who approved it approved these
@@ -52,10 +57,15 @@ reviewer had time to read what they approved. That is what this tool does.
 |---|---|---|
 | 2.1 Purpose and permitted use | `lint`, `replay` | unlisted tool, data source or invoker; parameters outside a limit; escalation trigger matched without approval |
 | 2.2 Risk classification | `tier`, `lint` | computed tier with the reasons; declared tier lower than the factors support; shared credentials across agents |
-| 2.3 Human review | `replay`, `oversight` | approval after execution; executed parameters differ from approved ones; self-approval; review faster than reading time; bulk approvals; reviewer over capacity |
+| 2.3 Human review | `replay`, `oversight` | approval after execution; executed parameters differ from approved ones; reviewer in the owning team when independence is declared; review faster than reading time; bulk approvals; reviewer over capacity |
 | 2.4 Governance | `lint` | what changed between manifest versions, and which controls were relaxed |
 | 2.10 Resilience | `lint`, `replay` | no kill switch for Tier 1 or 2; actions after a suspension past the halt target; a suspension trigger with no suspension; resume with no approval |
 | 2.12, 2.14 Change control, auditability | `replay`, `verify-log`, `reconstruct` | model or prompt change with no test record and how many actions ran under it; edited, deleted or reordered log events; a hashed evidence pack for one action |
+| None (this tool's own check) | `replay` | self-approval: the approver is the principal that invoked the agent |
+
+The framework does not mention self-approval. `AO-REVIEW-SELF` is our own engineering check, not
+taken from the bulletin or the framework. The closest framework language is in 2.3:
+"Where appropriate, the reviewer may be separate from the team that developed or owns the system."
 
 Every code and its trigger is in [docs/codes.md](docs/codes.md).
 

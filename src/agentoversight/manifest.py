@@ -2,7 +2,7 @@
 
 One TOML file per use case and version. The fields follow the OCC framework's component 2.1: what
 the system is for and not for, who or what may invoke it, the data and systems it may reach, the
-actions it may take, and the circumstances that call for human review or suspension. Section 3.1's
+actions it could take, and the circumstances that may require human review or suspension. Section 3.1's
 risk factors sit next to them so the tier can be computed from the same file.
 """
 
@@ -337,8 +337,9 @@ def load_manifests(paths: Iterable[Path]) -> list[Manifest]:
 class Registry:
     """Every version of every use case, looked up by the time of an event.
 
-    The framework asks for boundaries documented "before deployment and after a material change",
-    so an event is judged against the version in effect when it happened, not the latest one.
+    The framework says a bank may document the boundary "before deployment and after a material
+    change", so an event is judged against the version in effect when it happened, not the latest
+    one.
     """
 
     def __init__(self, manifests: Iterable[Manifest]) -> None:

@@ -4,6 +4,8 @@ Every code the tool can emit, the component of the OCC framework (Bulletin 2026-
 
 The framework is an examiner resource and says banks are not expected to use it to assess themselves. These codes are engineering checks on your own records. They are not a reading of what an examiner will conclude.
 
+A component of "None" marks a check of our own that the framework does not mention. `AO-REVIEW-SELF` is one: the framework never mentions self-approval. Its nearest point is 2.3, "Where appropriate, the reviewer may be separate from the team that developed or owns the system," which `AO-M-REVIEWER-NOT-INDEPENDENT` and `AO-REVIEW-NOT-INDEPENDENT` cover.
+
 ## Manifest checks (`lint`)
 
 | Code | Component | Trigger |
@@ -64,7 +66,7 @@ The framework is an examiner resource and says banks are not expected to use it 
 | `AO-REVIEW-REJECTED` | 2.3 Human-in-the-Loop and Human-on-the-Loop Controls | Executed an action a reviewer rejected. |
 | `AO-REVIEW-PARAMS-CHANGED` | 2.3 Human-in-the-Loop and Human-on-the-Loop Controls | Executed parameters differ from the ones approved. |
 | `AO-REVIEW-UNBOUND` | 2.3 Human-in-the-Loop and Human-on-the-Loop Controls | Approval of a non-reversible action does not name the parameters approved. |
-| `AO-REVIEW-SELF` | 2.3 Human-in-the-Loop and Human-on-the-Loop Controls | The approver is the principal that invoked the agent. |
+| `AO-REVIEW-SELF` | None (this tool's own check) | The approver is the principal that invoked the agent. |
 | `AO-REVIEW-UNLISTED` | 2.3 Human-in-the-Loop and Human-on-the-Loop Controls | The approver is not a listed reviewer. |
 | `AO-REVIEW-NOT-INDEPENDENT` | 2.3 Human-in-the-Loop and Human-on-the-Loop Controls | Independent review declared, approver sits in the owner team. |
 | `AO-ESCALATION-MISSED` | 2.1 Defined Purpose and Permitted Use | An escalation trigger matched and the action ran without approval. |

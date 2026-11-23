@@ -1,5 +1,6 @@
 """Every finding code, with the framework component it gives evidence for.
 
+A component of "-" marks a check of our own that the framework does not mention.
 docs/codes.md is checked against this table by the test suite.
 """
 
@@ -61,7 +62,8 @@ CODES: dict[str, tuple[str, str]] = {
         "2.3",
         "Approval of a non-reversible action does not name the parameters approved.",
     ),
-    "AO-REVIEW-SELF": ("2.3", "The approver is the principal that invoked the agent."),
+    # Our own check. The framework never mentions self-approval.
+    "AO-REVIEW-SELF": ("-", "The approver is the principal that invoked the agent."),
     "AO-REVIEW-UNLISTED": ("2.3", "The approver is not a listed reviewer."),
     "AO-REVIEW-NOT-INDEPENDENT": ("2.3", "Independent review declared, approver sits in the owner team."),
     "AO-ESCALATION-MISSED": ("2.1", "An escalation trigger matched and the action ran without approval."),

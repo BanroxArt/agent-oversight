@@ -6,8 +6,10 @@ abstract: >-
   Evidence that an AI agent stayed inside its approved purpose and that its human review was real:
   testable purpose-boundary manifests, a consequence-based tier, replay of a hash-chained activity
   log against the boundary in force at each event, reviewer analytics, kill-switch timing, change
-  control and a hashed evidence pack for one action. Follows the components of the OCC's November
-  2026 supervisory framework for bank AI use. Engineering checklist, not legal advice.
+  control and a hashed evidence pack for one action. Organized by the components of OCC Bulletin
+  2026-54, "Super Intelligence: Supervisory Framework" (November 4, 2026), an examiner resource
+  that uses the OCC's term Super Intelligence (SI) and does not establish supervisory expectations
+  for banks. Engineering checklist, not legal advice.
 authors:
   - family-names: Akopian
     given-names: Art

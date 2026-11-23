@@ -1,9 +1,9 @@
 """The agent's activity log: JSON Lines, one event per line, optionally hash-chained.
 
-Component 2.14 of the OCC framework lists the records that let someone other than the developers
-reconstruct a material decision: inputs, outputs, context, retrieved sources, tool calls, approvals,
-overrides and actions, plus model, prompt, tool and permission changes. This module reads that log
-and checks that it has not been edited after the fact.
+Component 2.14 of the OCC framework says inputs, outputs, context, retrieved sources, tool calls,
+approvals, overrides and actions "may provide evidence needed to reconstruct a material decision or
+event", and that model, prompt, tool and permission changes "may be logged". This module reads such
+a log and checks that it has not been edited after the fact.
 
 Each event is a JSON object with at least ``seq`` (integer), ``ts`` (ISO 8601 with offset),
 ``type`` and ``use_case``. A chained log also carries ``prev`` and ``hash``: ``hash`` is SHA-256 of
